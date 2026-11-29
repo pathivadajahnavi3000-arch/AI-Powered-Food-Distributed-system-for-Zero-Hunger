@@ -1,0 +1,403 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Private user account profile containing PII and role metadata restricted to Visakhapatnam.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "role": { "type": "string", "enum": ["individual_donor", "restaurant", "ngo", "event_organizer"] },
+        "locality": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "city": { "type": "string", "enum": ["Visakhapatnam"] },
+        "state": { "type": "string", "enum": ["Andhra Pradesh"] },
+        "locationSource": { "type": "string", "enum": ["manual_locality", "google_places_verified"] },
+        "placeId": { "type": "string", "maxLength": 160 },
+        "verifiedLat": { "type": "number" },
+        "verifiedLng": { "type": "number" },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended", "pending"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "phone", "role", "locality", "address", "city", "state", "locationSource", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Non-PII public summary for leaderboards and Visakhapatnam community discovery.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "role": { "type": "string", "enum": ["individual_donor", "restaurant", "ngo", "event_organizer"] },
+        "locality": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "locationSource": { "type": "string", "enum": ["manual_locality", "google_places_verified"] },
+        "verifiedLat": { "type": "number" },
+        "verifiedLng": { "type": "number" },
+        "totalDonations": { "type": "number" },
+        "totalMeals": { "type": "number" },
+        "points": { "type": "number" },
+        "currentStreak": { "type": "number" },
+        "longestStreak": { "type": "number" },
+        "badges": { "type": "array" },
+        "ngoVerified": { "type": "boolean" },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended", "pending"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "locality", "locationSource", "totalDonations", "totalMeals", "points", "currentStreak", "longestStreak", "badges", "ngoVerified", "accountStatus", "updatedAt"]
+    },
+    "Restaurant": {
+      "title": "Restaurant",
+      "description": "Registered restaurant donor profile in Visakhapatnam.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "cuisineType": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "fssaiNumber": { "type": "string", "maxLength": 40 },
+        "operatingHours": { "type": "string", "maxLength": 80 },
+        "locality": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "locationSource": { "type": "string", "enum": ["manual_locality", "google_places_verified"] },
+        "placeId": { "type": "string", "maxLength": 160 },
+        "verifiedLat": { "type": "number" },
+        "verifiedLng": { "type": "number" },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended", "pending"] },
+        "totalDonations": { "type": "number" },
+        "totalMeals": { "type": "number" },
+        "points": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "businessName", "cuisineType", "locality", "address", "locationSource", "accountStatus", "totalDonations", "totalMeals", "points", "createdAt", "updatedAt"]
+    },
+    "NGO": {
+      "title": "NGO",
+      "description": "NGO organization profile (non-PII operational fields).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "registrationNumber": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "locality": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "locationSource": { "type": "string", "enum": ["manual_locality", "google_places_verified"] },
+        "placeId": { "type": "string", "maxLength": 160 },
+        "verifiedLat": { "type": "number" },
+        "verifiedLng": { "type": "number" },
+        "capacityMealsPerDay": { "type": "number" },
+        "acceptedCategories": { "type": "array" },
+        "vehicleAvailable": { "type": "boolean" },
+        "verificationStatus": { "type": "string", "enum": ["pending", "verified", "rejected", "suspended"] },
+        "rejectionReason": { "type": "string", "maxLength": 240 },
+        "totalClaimed": { "type": "number" },
+        "totalDistributed": { "type": "number" },
+        "totalMealsDistributed": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "organizationName", "registrationNumber", "locality", "locationSource", "capacityMealsPerDay", "acceptedCategories", "vehicleAvailable", "verificationStatus", "totalClaimed", "totalDistributed", "totalMealsDistributed", "createdAt", "updatedAt"]
+    },
+    "NgoPrivateContact": {
+      "title": "NgoPrivateContact",
+      "description": "PII contact details for NGO restricted to NGO owner and Admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "address": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "contactPhone": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "contactEmail": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "address", "contactPhone", "contactEmail", "updatedAt"]
+    },
+    "IndividualDonor": {
+      "title": "IndividualDonor",
+      "description": "Individual donor profile in Visakhapatnam.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "locality": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "preferredPickupWindow": { "type": "string", "maxLength": 80 },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended", "pending"] },
+        "totalDonations": { "type": "number" },
+        "totalMeals": { "type": "number" },
+        "points": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "locality", "accountStatus", "totalDonations", "totalMeals", "points", "createdAt", "updatedAt"]
+    },
+    "EventOrganizer": {
+      "title": "EventOrganizer",
+      "description": "Event organizer profile in Visakhapatnam.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizationName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "eventTypes": { "type": "string", "maxLength": 120 },
+        "locality": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended", "pending"] },
+        "totalEvents": { "type": "number" },
+        "totalDonations": { "type": "number" },
+        "totalMeals": { "type": "number" },
+        "points": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "organizationName", "locality", "accountStatus", "totalEvents", "totalDonations", "totalMeals", "points", "createdAt", "updatedAt"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Event registered in Visakhapatnam by an Event Organizer.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organizerName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "eventName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "eventDate": { "type": "string", "maxLength": 40 },
+        "expectedGuests": { "type": "number" },
+        "locality": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "address": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "locationSource": { "type": "string", "enum": ["manual_locality", "google_places_verified"] },
+        "placeId": { "type": "string", "maxLength": 160 },
+        "verifiedLat": { "type": "number" },
+        "verifiedLng": { "type": "number" },
+        "status": { "type": "string", "enum": ["Upcoming", "Surplus Reported", "Completed", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "organizerId", "organizerName", "eventName", "eventDate", "expectedGuests", "locality", "address", "locationSource", "status", "createdAt", "updatedAt"]
+    },
+    "Donation": {
+      "title": "Donation",
+      "description": "Surplus food listing in Visakhapatnam (PII pickup contact isolated in subcollection).",
+      "type": "object",
+      "properties": {
+        "donationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "donorRole": { "type": "string", "enum": ["individual_donor", "restaurant", "event_organizer"] },
+        "eventId": { "type": "string", "maxLength": 128 },
+        "eventName": { "type": "string", "maxLength": 160 },
+        "foodName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["Cooked Meals", "Vegetarian", "Non-Vegetarian", "Bakery & Bread", "Packaged Food", "Fruits & Produce", "Desserts & Beverages"] },
+        "quantityDescription": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "servings": { "type": "number" },
+        "preparedAt": { "type": "string", "maxLength": 40 },
+        "expiresAt": { "type": "string", "maxLength": 40 },
+        "locality": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "addressAreaHint": { "type": "string", "maxLength": 120 },
+        "locationSource": { "type": "string", "enum": ["manual_locality", "google_places_verified"] },
+        "placeId": { "type": "string", "maxLength": 160 },
+        "verifiedLat": { "type": "number" },
+        "verifiedLng": { "type": "number" },
+        "description": { "type": "string", "maxLength": 600 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["Available", "Requested", "Accepted", "Ready for Pickup", "Collected", "Distributed", "Expired", "Cancelled"] },
+        "assignedNgoId": { "type": "string", "maxLength": 128 },
+        "assignedNgoName": { "type": "string", "maxLength": 160 },
+        "recommendedNgoIds": { "type": "array" },
+        "aiMatchSummary": { "type": "string", "maxLength": 600 },
+        "rewardsProcessed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["donationId", "donorId", "donorName", "donorRole", "foodName", "category", "quantityDescription", "servings", "preparedAt", "expiresAt", "locality", "locationSource", "description", "status", "rewardsProcessed", "createdAt", "updatedAt"]
+    },
+    "PickupContact": {
+      "title": "PickupContact",
+      "description": "Protected donor pickup address and phone revealed only to donor, approved NGO, or Admin.",
+      "type": "object",
+      "properties": {
+        "donorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullAddress": { "type": "string", "minLength": 4, "maxLength": 280 },
+        "contactName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "contactPhone": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "pickupNotes": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["donorId", "fullAddress", "contactName", "contactPhone", "updatedAt"]
+    },
+    "DonationRequest": {
+      "title": "DonationRequest",
+      "description": "Request placed by a verified NGO for an available Visakhapatnam food donation.",
+      "type": "object",
+      "properties": {
+        "requestId": { "type": "string", "maxLength": 256, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "donorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ngoId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ngoName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "ngoLocality": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["Pending", "Approved", "Rejected", "Cancelled"] },
+        "pickupEta": { "type": "string", "maxLength": 60 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestId", "donationId", "donorId", "ngoId", "ngoName", "ngoLocality", "status", "pickupEta", "createdAt", "updatedAt"]
+    },
+    "Reward": {
+      "title": "Reward",
+      "description": "Cumulative milestone reward ledger for verified completed donations.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["individual_donor", "restaurant", "event_organizer"] },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "points": { "type": "number" },
+        "awardedMilestones": { "type": "array" },
+        "totalVerifiedMeals": { "type": "number" },
+        "totalCompletedDonations": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "displayName", "points", "awardedMilestones", "totalVerifiedMeals", "totalCompletedDonations", "updatedAt"]
+    },
+    "Badge": {
+      "title": "Badge",
+      "description": "Unlocked gamification badge record.",
+      "type": "object",
+      "properties": {
+        "badgeId": { "type": "string", "maxLength": 180, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "badgeKey": { "type": "string", "enum": ["first_donation", "hunger_fighter", "food_hero", "points_1000"] },
+        "badgeName": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 200 },
+        "unlockedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["badgeId", "uid", "badgeKey", "badgeName", "description", "unlockedAt"]
+    },
+    "Streak": {
+      "title": "Streak",
+      "description": "Consecutive donation streak and calendar dates.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "currentStreak": { "type": "number" },
+        "longestStreak": { "type": "number" },
+        "lastDonationDate": { "type": "string", "maxLength": 20 },
+        "activeDates": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "currentStreak", "longestStreak", "lastDonationDate", "activeDates", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Smart notification delivered to donor or NGO.",
+      "type": "object",
+      "properties": {
+        "notificationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["donation_match", "request_received", "request_approved", "request_rejected", "pickup_update", "distribution_completed", "badge_unlocked", "ngo_verified"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "relatedDonationId": { "type": "string", "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["notificationId", "recipientId", "senderId", "type", "title", "message", "read", "createdAt"]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Immutable admin monitoring and moderation audit log.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "adminEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "maxLength": 100 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["logId", "adminId", "adminEmail", "action", "targetType", "targetId", "details", "createdAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Admin role assignment document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user PII and role record"
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public non-PII leaderboard and community profile"
+    },
+    "/restaurants/{restaurantId}": {
+      "schema": { "$ref": "#/entities/Restaurant" },
+      "description": "Restaurant donor profiles in Visakhapatnam"
+    },
+    "/ngos/{ngoId}": {
+      "schema": { "$ref": "#/entities/NGO" },
+      "description": "NGO profiles and verification status"
+    },
+    "/ngos/{ngoId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/NgoPrivateContact" },
+      "description": "Isolated NGO PII contact details"
+    },
+    "/individualDonors/{donorId}": {
+      "schema": { "$ref": "#/entities/IndividualDonor" },
+      "description": "Individual donor profiles"
+    },
+    "/eventOrganizers/{organizerId}": {
+      "schema": { "$ref": "#/entities/EventOrganizer" },
+      "description": "Event organizer profiles"
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/Event" },
+      "description": "Visakhapatnam events registered by Event Organizers"
+    },
+    "/donations/{donationId}": {
+      "schema": { "$ref": "#/entities/Donation" },
+      "description": "Surplus food donations within Visakhapatnam"
+    },
+    "/donations/{donationId}/pickupContact/{docId}": {
+      "schema": { "$ref": "#/entities/PickupContact" },
+      "description": "Protected donor pickup address and phone revealed after NGO approval"
+    },
+    "/donationRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/DonationRequest" },
+      "description": "NGO requests to claim surplus food donations"
+    },
+    "/rewards/{userId}": {
+      "schema": { "$ref": "#/entities/Reward" },
+      "description": "Cumulative points and milestone tracking"
+    },
+    "/badges/{badgeId}": {
+      "schema": { "$ref": "#/entities/Badge" },
+      "description": "Unlocked achievement badges"
+    },
+    "/streaks/{userId}": {
+      "schema": { "$ref": "#/entities/Streak" },
+      "description": "Donation streaks and active dates"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User and NGO notifications"
+    },
+    "/adminLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminLog" },
+      "description": "Admin monitoring and moderation logs"
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Authorized admin accounts"
+    }
+  }
+}
