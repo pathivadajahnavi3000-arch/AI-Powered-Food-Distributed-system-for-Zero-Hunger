@@ -62,18 +62,18 @@ export const LandingPage: React.FC<Props> = ({
       {/* Top Bar: strictly 3 zones */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
-          <a href="#top" className="flex items-center gap-2.5 shrink-0">
+          <a href="#top" className="flex items-center gap-2.5 min-w-0">
             <img
               src="/src/assets/images/foodbridge_hero_seal_1795933036302.jpg"
-              alt="FoodBridge Emblem"
-              className="w-8 h-8 rounded-lg object-cover border border-emerald-200"
+              alt="AI powered Food Distributed system for Zero Hunger Emblem"
+              className="w-8 h-8 rounded-lg object-cover border border-emerald-200 shrink-0"
             />
-            <span className="font-display font-bold text-lg tracking-tight text-slate-900">
-              Food<span className="text-emerald-700">Bridge</span>
+            <span className="font-display font-bold text-sm lg:text-base tracking-tight leading-tight text-slate-900 truncate sm:whitespace-normal">
+              AI powered <span className="text-emerald-700">Food Distributed system</span> for Zero Hunger
             </span>
           </a>
 
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 shrink-0 whitespace-nowrap">
             <a href="#how-it-works" className="hover:text-emerald-700 transition-colors">
               How It Works
             </a>
@@ -126,7 +126,7 @@ export const LandingPage: React.FC<Props> = ({
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                FoodBridge connects Visakhapatnam restaurants, households, and event organizers with verified local NGOs using AI dispatch matching to rescue surplus meals before they go to waste.
+                AI powered Food Distributed system for Zero Hunger connects Visakhapatnam restaurants, households, and event organizers with verified local NGOs using AI dispatch matching to rescue surplus meals before they go to waste.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -237,7 +237,7 @@ export const LandingPage: React.FC<Props> = ({
                   <Sparkles className="w-5 h-5 text-orange-600" />
                   <h3 className="text-sm font-bold text-slate-900">2. AI NGO Dispatch</h3>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    FoodBridge AI ranks verified nearby Visakhapatnam NGOs by capacity, food fit, and urgency.
+                    Our AI engine ranks verified nearby Visakhapatnam NGOs by capacity, food fit, and urgency.
                   </p>
                 </div>
                 <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
@@ -374,7 +374,7 @@ export const LandingPage: React.FC<Props> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
           <div>
             <p className="font-semibold text-slate-800">
-              FoodBridge – AI Powered Food Distribution System for Zero Hunger
+              AI powered Food Distributed system for Zero Hunger
             </p>
             <p className="mt-0.5">
               Operating exclusively in Visakhapatnam, Andhra Pradesh, India.

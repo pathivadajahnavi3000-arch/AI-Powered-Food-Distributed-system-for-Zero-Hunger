@@ -277,8 +277,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 : isUnverifiedEmailUser
                 ? 'Verify Your Email Address'
                 : mode === 'login'
-                ? 'Sign In to FoodBridge'
-                : 'Create a FoodBridge Account'}
+                ? 'Sign In to AI powered Food Distributed system for Zero Hunger'
+                : 'Create Your Zero Hunger Account'}
             </h2>
           </div>
           {!showOnboardingForm && (
@@ -416,7 +416,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   Verify {firebaseUser.email}
                 </h3>
                 <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
-                  FoodBridge requires verified email accounts before submitting donations or NGO pickup requests. Open the verification email we sent, then click Refresh below.
+                  Verified email accounts are required before submitting donations or NGO pickup requests. Open the verification email we sent, then click Refresh below.
                 </p>
               </div>
 
@@ -456,7 +456,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
                   <span>
-                    Signed in as <strong>{firebaseUser.email}</strong>. FoodBridge operates exclusively in Visakhapatnam, Andhra Pradesh.
+                    Signed in as <strong>{firebaseUser.email}</strong>. AI powered Food Distributed system for Zero Hunger operates exclusively in Visakhapatnam, Andhra Pradesh.
                   </span>
                 </div>
                 <button

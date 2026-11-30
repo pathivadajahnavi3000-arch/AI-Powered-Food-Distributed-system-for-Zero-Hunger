@@ -423,7 +423,7 @@ export const NgoDashboard: React.FC<Props> = ({
                       </p>
                       {isAiRecommended && (
                         <p className="text-xs font-semibold text-orange-700">
-                          Recommended by FoodBridge AI for your NGO capacity & proximity
+                          Recommended by AI Dispatch for your NGO capacity & proximity
                         </p>
                       )}
                       {d.imageUrl && (

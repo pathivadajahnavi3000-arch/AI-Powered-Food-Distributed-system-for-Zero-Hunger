@@ -336,7 +336,7 @@ export const BADGE_DEFINITIONS: Record<BadgeKey, { name: string; description: st
   },
   points_1000: {
     name: '1000+ Badge',
-    description: 'Accumulated 1,000+ FoodBridge impact points from verified rescues.',
+    description: 'Accumulated 1,000+ AI powered Food Distributed system for Zero Hunger impact points from verified rescues.',
     criterion: '1,000+ reward points',
   },
 };

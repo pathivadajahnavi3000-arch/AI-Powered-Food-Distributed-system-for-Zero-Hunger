@@ -97,7 +97,7 @@ export const LeaderboardView: React.FC<Props> = ({ profiles, currentUserId }) =>
           <Trophy className="w-8 h-8 text-slate-300 mx-auto mb-2" />
           <p className="text-sm font-medium text-slate-700">No donor rankings recorded yet</p>
           <p className="text-xs text-slate-500 mt-1">
-            Contributors appear here as soon as they join FoodBridge in Visakhapatnam.
+            Contributors appear here as soon as they join AI powered Food Distributed system for Zero Hunger in Visakhapatnam.
           </p>
         </div>
       ) : (

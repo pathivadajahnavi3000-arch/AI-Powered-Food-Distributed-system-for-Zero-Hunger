@@ -313,7 +313,7 @@ export function AppContent() {
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
         <div className="flex items-center gap-2.5 text-sm font-medium text-slate-600">
           <Loader2 className="w-5 h-5 animate-spin text-emerald-700" />
-          <span>Initializing FoodBridge Visakhapatnam...</span>
+          <span>Initializing AI powered Food Distributed system for Zero Hunger (Visakhapatnam)...</span>
         </div>
       </div>
     );
@@ -368,11 +368,11 @@ export function AppContent() {
                 >
                   <img
                     src="/src/assets/images/foodbridge_hero_seal_1795933036302.jpg"
-                    alt="FoodBridge"
-                    className="w-8 h-8 rounded-lg object-cover border border-emerald-200"
+                    alt="AI powered Food Distributed system for Zero Hunger"
+                    className="w-8 h-8 rounded-lg object-cover border border-emerald-200 shrink-0"
                   />
-                  <span className="font-display font-bold text-lg text-slate-900">
-                    Food<span className="text-emerald-700">Bridge</span>
+                  <span className="font-display font-bold text-sm sm:text-base leading-tight text-slate-900">
+                    AI powered <span className="text-emerald-700">Food Distributed system</span> for Zero Hunger
                   </span>
                 </button>
                 <span className="hidden sm:inline text-xs text-slate-400">·</span>
@@ -446,7 +446,7 @@ export function AppContent() {
                 <ShieldAlert className="w-8 h-8 text-red-600 mx-auto" />
                 <h2 className="text-base font-bold text-red-900">Account Suspended</h2>
                 <p className="text-xs text-red-700">
-                  Your FoodBridge Visakhapatnam account has been suspended by an administrator. Contact support for review.
+                  Your Visakhapatnam account has been suspended by an administrator. Contact support for review.
                 </p>
               </div>
             ) : userProfile.role === 'individual_donor' ? (

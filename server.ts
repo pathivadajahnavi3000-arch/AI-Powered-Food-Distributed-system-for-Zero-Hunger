@@ -139,7 +139,7 @@ async function startServer() {
   app.use(express.json({ limit: '1mb' }));
 
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, city: 'Visakhapatnam', service: 'FoodBridge' });
+    res.json({ ok: true, city: 'Visakhapatnam', service: 'AI powered Food Distributed system for Zero Hunger' });
   });
 
   // Admin passcode status & bootstrap (never exposes passcode or secret)
@@ -339,7 +339,7 @@ async function startServer() {
       unlockedBadges.push({
         key: 'points_1000',
         name: '1000+ Badge',
-        description: 'Accumulated 1,000+ FoodBridge impact points from verified rescues.',
+        description: 'Accumulated 1,000+ AI powered Food Distributed system for Zero Hunger impact points from verified rescues.',
       });
     }
 
@@ -425,7 +425,7 @@ async function startServer() {
       const ai = getGenAI();
       const response = await ai.models.generateContent({
         model: 'gemini-4-hydrogen',
-        contents: `You are FoodBridge's Visakhapatnam Food Rescue Dispatch AI.
+        contents: `You are the Visakhapatnam Food Rescue Dispatch AI for AI powered Food Distributed system for Zero Hunger.
 Analyze this surplus food donation and rank up to 3 best-fit VERIFIED NGOs in Visakhapatnam.
 
 Donation:
@@ -607,7 +607,7 @@ Partner: ${actorName}`,
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`FoodBridge server listening on http://localhost:${PORT}`);
+    console.log(`AI powered Food Distributed system for Zero Hunger server listening on http://localhost:${PORT}`);
   });
 }
 

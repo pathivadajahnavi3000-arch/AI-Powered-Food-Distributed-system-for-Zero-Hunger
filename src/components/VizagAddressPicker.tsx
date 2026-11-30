@@ -127,7 +127,7 @@ export const VizagAddressPicker: React.FC<Props> = ({
 
       if (typeof lat !== 'number' || typeof lng !== 'number' || !isWithinVizagBounds(lat, lng)) {
         setPlaceError(
-          'Selected place is outside Visakhapatnam, Andhra Pradesh. FoodBridge strictly restricts locations to Visakhapatnam.'
+          'Selected place is outside Visakhapatnam, Andhra Pradesh. This platform strictly restricts locations to Visakhapatnam.'
         );
         return;
       }

@@ -166,7 +166,7 @@ export const AdminLoginModal: React.FC<Props> = ({
               <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 Restricted Operations Console
               </p>
-              <h2 className="text-base font-bold text-slate-900">FoodBridge Admin Portal</h2>
+              <h2 className="text-base font-bold text-slate-900">AI powered Food Distributed system for Zero Hunger – Admin Portal</h2>
             </div>
           </div>
           <button
@@ -190,7 +190,7 @@ export const AdminLoginModal: React.FC<Props> = ({
           {!firebaseUser && (
             <div className="space-y-4">
               <p className="text-xs text-slate-600 leading-relaxed">
-                Admin access is strictly separated from donor and NGO registration. Sign in with your authorized FoodBridge administrator Google account to continue.
+                Admin access is strictly separated from donor and NGO registration. Sign in with your authorized administrator Google account to continue.
               </p>
               <button
                 type="button"
@@ -218,7 +218,7 @@ export const AdminLoginModal: React.FC<Props> = ({
                 <div className="text-xs text-amber-950 space-y-1">
                   <p className="font-semibold">Account Not Authorized for Admin Portal</p>
                   <p>
-                    Signed in as <strong>{firebaseUser.email}</strong>, which does not have Visakhapatnam FoodBridge administrator permissions.
+                    Signed in as <strong>{firebaseUser.email}</strong>, which does not have Visakhapatnam administrator permissions.
                   </p>
                 </div>
               </div>

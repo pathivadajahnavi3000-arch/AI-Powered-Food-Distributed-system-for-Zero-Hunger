@@ -376,7 +376,7 @@ export const AdminDashboard: React.FC<Props> = ({
               Visakhapatnam Command & Moderation Center · {adminEmail}
             </p>
             <h1 className="text-xl font-bold text-slate-900 mt-0.5">
-              FoodBridge Administrator Console
+              AI powered Food Distributed system for Zero Hunger – Admin Console
             </h1>
           </div>
           <button
@@ -559,7 +559,7 @@ export const AdminDashboard: React.FC<Props> = ({
               <div>
                 <h3 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-orange-600" />
-                  FoodBridge AI Operations Insights (Visakhapatnam)
+                  AI Operations Insights (Visakhapatnam)
                 </h3>
                 <p className="text-xs text-slate-500">
                   Server-side Gemini analysis of real donation corridors, expiry peaks, and NGO coverage gaps

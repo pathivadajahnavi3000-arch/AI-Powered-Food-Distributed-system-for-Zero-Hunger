@@ -202,7 +202,7 @@ export const GamificationPanel: React.FC<Props> = ({
           </div>
           <img
             src="/src/assets/images/foodbridge_hero_seal_1795933036302.jpg"
-            alt="FoodBridge Social Impact Seal"
+            alt="AI powered Food Distributed system for Zero Hunger Social Impact Seal"
             referrerPolicy="no-referrer"
             className="w-11 h-11 rounded-lg object-cover border border-slate-200"
           />
