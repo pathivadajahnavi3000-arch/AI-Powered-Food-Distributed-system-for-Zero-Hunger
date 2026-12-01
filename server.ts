@@ -1,17 +1,54 @@
 import 'dotenv/config';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import express, { NextFunction, Request, Response } from 'express';
 import { GoogleGenAI, Type } from '@google/genai';
 
 const PORT = Number(process.env.PORT || 3000);
 const isProduction = process.env.NODE_ENV === 'production';
+const BOOTSTRAPPED_ADMIN_EMAIL = 'pathivadajahnavi3000@gmail.com';
+
+let firebaseWebApiKey = '';
+try {
+  const cfgRaw = fs.readFileSync(path.resolve(process.cwd(), 'firebase-applet-config.json'), 'utf8');
+  const cfg = JSON.parse(cfgRaw) as { apiKey?: string };
+  firebaseWebApiKey = cfg.apiKey || '';
+} catch {
+  firebaseWebApiKey = '';
+}
 
 // Ephemeral HMAC signing key if SESSION_SECRET is not injected
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 
 // First-run in-memory scrypt admin passcode hash (overridden whenever process.env.ADMIN_PASSCODE is set)
 let claimedAdminHash: { salt: string; hash: string } | null = null;
+
+async function verifyFirebaseAdminIdToken(
+  idToken: string
+): Promise<{ uid: string; email: string } | null> {
+  if (!idToken || !firebaseWebApiKey) return null;
+  try {
+    const resp = await fetch(
+      `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(firebaseWebApiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken }),
+      }
+    );
+    if (!resp.ok) return null;
+    const data = (await resp.json()) as {
+      users?: Array<{ localId?: string; email?: string; emailVerified?: boolean }>;
+    };
+    const u = data.users?.[0];
+    if (!u || !u.localId || !u.email || !u.emailVerified) return null;
+    if (u.email.toLowerCase() !== BOOTSTRAPPED_ADMIN_EMAIL) return null;
+    return { uid: u.localId, email: u.email };
+  } catch {
+    return null;
+  }
+}
 
 function hashPasscode(passcode: string, salt?: string): { salt: string; hash: string } {
   const actualSalt = salt || crypto.randomBytes(16).toString('hex');
@@ -151,7 +188,41 @@ async function startServer() {
     });
   });
 
-  app.post('/api/admin/setup-passcode', (req, res) => {
+  app.post('/api/admin/direct-google-unlock', async (req, res) => {
+    const envPasscode = (process.env.ADMIN_PASSCODE || '').trim();
+    if (envPasscode.length > 0) {
+      res.status(403).json({ error: 'ADMIN_PASSCODE is configured; please enter the server passcode.' });
+      return;
+    }
+    const { idToken } = req.body as { idToken?: string };
+    const verified = await verifyFirebaseAdminIdToken(idToken || '');
+    if (!verified) {
+      res.status(403).json({
+        error: 'Verified Google Sign-In with the authorized administrator account is required.',
+      });
+      return;
+    }
+    const token = signAdminToken(verified.email, verified.uid);
+    res.json({ ok: true, token });
+  });
+
+  app.post('/api/admin/reset-passcode', async (req, res) => {
+    const envPasscode = (process.env.ADMIN_PASSCODE || '').trim();
+    if (envPasscode.length > 0) {
+      res.status(409).json({ error: 'Admin passcode is managed via ADMIN_PASSCODE environment secret.' });
+      return;
+    }
+    const { idToken } = req.body as { idToken?: string };
+    const verified = await verifyFirebaseAdminIdToken(idToken || '');
+    if (!verified) {
+      res.status(403).json({ error: 'Verified administrator Google Sign-In required.' });
+      return;
+    }
+    claimedAdminHash = null;
+    res.json({ ok: true });
+  });
+
+  app.post('/api/admin/setup-passcode', async (req, res) => {
     const envPasscode = (process.env.ADMIN_PASSCODE || '').trim();
     if (envPasscode.length > 0) {
       res.status(409).json({ error: 'Admin passcode is already managed via environment secret.' });
@@ -161,24 +232,30 @@ async function startServer() {
       res.status(409).json({ error: 'Admin passcode has already been claimed.' });
       return;
     }
-    const { passcode, email, uid } = req.body as { passcode?: string; email?: string; uid?: string };
+    const { passcode, idToken } = req.body as { passcode?: string; idToken?: string };
     if (!passcode || typeof passcode !== 'string' || passcode.trim().length < 6 || passcode.length > 64) {
       res.status(400).json({ error: 'Passcode must be between 6 and 64 characters.' });
       return;
     }
-    if (!email || !uid) {
-      res.status(400).json({ error: 'Authenticated admin identity required.' });
+    const verified = await verifyFirebaseAdminIdToken(idToken || '');
+    if (!verified) {
+      res.status(403).json({ error: 'Verified administrator Google identity required.' });
       return;
     }
     claimedAdminHash = hashPasscode(passcode.trim());
-    const token = signAdminToken(email, uid);
+    const token = signAdminToken(verified.email, verified.uid);
     res.json({ ok: true, token });
   });
 
-  app.post('/api/admin/verify-passcode', (req, res) => {
-    const { passcode, email, uid } = req.body as { passcode?: string; email?: string; uid?: string };
-    if (!passcode || typeof passcode !== 'string' || !email || !uid) {
-      res.status(400).json({ error: 'Passcode and authenticated admin identity are required.' });
+  app.post('/api/admin/verify-passcode', async (req, res) => {
+    const { passcode, idToken } = req.body as { passcode?: string; idToken?: string };
+    if (!passcode || typeof passcode !== 'string') {
+      res.status(400).json({ error: 'Admin passcode is required.' });
+      return;
+    }
+    const verified = await verifyFirebaseAdminIdToken(idToken || '');
+    if (!verified) {
+      res.status(403).json({ error: 'Verified administrator Google identity required.' });
       return;
     }
     const envPasscode = (process.env.ADMIN_PASSCODE || '').trim();
@@ -189,7 +266,7 @@ async function startServer() {
         res.status(403).json({ error: 'Invalid admin passcode.' });
         return;
       }
-      const token = signAdminToken(email, uid);
+      const token = signAdminToken(verified.email, verified.uid);
       res.json({ ok: true, token });
       return;
     }
@@ -202,7 +279,7 @@ async function startServer() {
       res.status(403).json({ error: 'Invalid admin passcode.' });
       return;
     }
-    const token = signAdminToken(email, uid);
+    const token = signAdminToken(verified.email, verified.uid);
     res.json({ ok: true, token });
   });
 

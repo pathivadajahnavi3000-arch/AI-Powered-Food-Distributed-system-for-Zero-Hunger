@@ -19,6 +19,7 @@ interface Props {
   donations: DonationRecord[];
   publicProfiles: PublicProfile[];
   currentUser: UserProfile | null;
+  isAdminUserSignedIn?: boolean;
   hasMapsApiKey: boolean;
   onOpenAuth: (mode: 'login' | 'register') => void;
   onOpenDashboard: () => void;
@@ -29,6 +30,7 @@ export const LandingPage: React.FC<Props> = ({
   donations,
   publicProfiles,
   currentUser,
+  isAdminUserSignedIn = false,
   hasMapsApiKey,
   onOpenAuth,
   onOpenDashboard,
@@ -97,6 +99,15 @@ export const LandingPage: React.FC<Props> = ({
               >
                 Open Dashboard
                 <ArrowRight className="w-4 h-4" />
+              </button>
+            ) : isAdminUserSignedIn ? (
+              <button
+                type="button"
+                onClick={onOpenAdminLogin}
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-700 text-white text-sm font-semibold rounded-lg hover:bg-emerald-800 transition-colors whitespace-nowrap"
+              >
+                <ShieldCheck className="w-4 h-4" />
+                Admin Portal
               </button>
             ) : (
               <button

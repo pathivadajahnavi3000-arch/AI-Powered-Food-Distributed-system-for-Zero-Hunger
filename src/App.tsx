@@ -172,6 +172,7 @@ export function AppContent() {
   useEffect(() => {
     if (!authReady || !firebaseUser || !profileLoaded) return;
     if (adminLoginOpen || adminToken) return;
+    if (firebaseUser.email?.toLowerCase() === 'pathivadajahnavi3000@gmail.com') return;
     if (!userProfile) {
       setAuthModalOpen(true);
     }
@@ -345,6 +346,9 @@ export function AppContent() {
           donations={availableDonations}
           publicProfiles={publicProfiles}
           currentUser={userProfile}
+          isAdminUserSignedIn={
+            firebaseUser?.email?.toLowerCase() === 'pathivadajahnavi3000@gmail.com'
+          }
           hasMapsApiKey={hasMapsApiKey}
           onOpenAuth={(mode) => {
             setAuthModalMode(mode);
@@ -514,6 +518,7 @@ export function AppContent() {
           setAuthModalOpen(false);
           setView('dashboard');
         }}
+        onOpenAdminLogin={() => setAdminLoginOpen(true)}
       />
 
       <AdminLoginModal

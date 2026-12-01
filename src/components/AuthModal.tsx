@@ -29,6 +29,7 @@ interface AuthModalProps {
   hasMapsApiKey: boolean;
   initialMode?: 'login' | 'register';
   onOnboardingComplete: () => void;
+  onOpenAdminLogin?: () => void;
 }
 
 const PUBLIC_ROLES: UserRole[] = [
@@ -69,6 +70,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   hasMapsApiKey,
   initialMode = 'login',
   onOnboardingComplete,
+  onOpenAdminLogin,
 }) => {
   const [mode, setMode] = useState<'login' | 'register'>(initialMode);
   const [email, setEmail] = useState('');
@@ -281,16 +283,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 : 'Create Your Zero Hunger Account'}
             </h2>
           </div>
-          {!showOnboardingForm && (
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close modal"
-              className="p-1.5 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-200/60"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="p-1.5 text-slate-500 hover:text-slate-800 rounded-lg hover:bg-slate-200/60"
+          >
+            <X className="w-5 h-5" />
+          </button>
         </div>
 
         <div className="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
@@ -402,6 +402,21 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   {mode === 'login' ? 'Sign In with Email' : 'Create Account & Verify Email'}
                 </button>
               </form>
+
+              {onOpenAdminLogin && (
+                <div className="pt-2 border-t border-slate-100 text-center">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onOpenAdminLogin();
+                    }}
+                    className="text-xs font-semibold text-slate-600 hover:text-emerald-700 underline"
+                  >
+                    Administrator? Open Admin Portal
+                  </button>
+                </div>
+              )}
             </div>
           )}
 
@@ -452,6 +467,28 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {/* STEP C: Role & Visakhapatnam Onboarding */}
           {showOnboardingForm && firebaseUser && (
             <form onSubmit={handleCompleteOnboarding} className="space-y-5">
+              {firebaseUser.email?.toLowerCase() === 'pathivadajahnavi3000@gmail.com' &&
+                onOpenAdminLogin && (
+                  <div className="p-4 bg-orange-50 border border-orange-200 rounded-xl flex flex-wrap items-center justify-between gap-3">
+                    <div className="text-xs text-orange-950">
+                      <p className="font-semibold">Administrator Account Detected</p>
+                      <p className="mt-0.5">
+                        If you want to manage NGOs, donors, and analytics, open the Admin Console directly instead of creating a donor profile.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        onOpenAdminLogin();
+                      }}
+                      className="px-4 py-2 bg-orange-600 text-white text-xs font-semibold rounded-lg hover:bg-orange-700 whitespace-nowrap"
+                    >
+                      Open Admin Portal
+                    </button>
+                  </div>
+                )}
+
               <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-900 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
